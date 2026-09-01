@@ -9,4 +9,5 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Propiedad'
+export type * from './models/Adicional'
 export type * from './commonInputTypes'

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BRAND_FULL, SLOGAN_PRIMARY } from "@/lib/constants";
 
 export default function About() {
   return (
@@ -10,32 +11,31 @@ export default function About() {
               Quiénes somos
             </p>
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-warm-black mb-6">
-              Confianza que vuela{" "}
-              <span className="text-mustard">alto</span>
+              {SLOGAN_PRIMARY}
             </h2>
             <div className="space-y-4 text-warm-black/70 leading-relaxed">
               <p>
-                Land Bienes Raíces nació en Villa Mercedes con una misión clara:
-                conectar a las personas con el hogar que sueñan, con transparencia,
-                dedicación y un trato cercano.
+                <strong className="text-warm-black">{BRAND_FULL}</strong> nació en
+                Villa Mercedes con una misión clara: {SLOGAN_PRIMARY.toLowerCase()}.
+                Con transparencia, dedicación y un trato cercano.
               </p>
               <p>
-                Nuestro símbolo, el <strong className="text-warm-black">Benteveo</strong>,
-                representa la confianza y la libertad de elegir tu próximo destino.
-                Como este pájaro típico argentino que vuela con seguridad entre los
-                árboles, nosotros te guiamos con experiencia y conocimiento del mercado local.
+                No solo casas: acompañamos proyectos con galpones, locales comerciales,
+                terrenos y emprendimientos. Nuestro símbolo, el{" "}
+                <strong className="text-warm-black">Benteveo</strong>, representa la
+                confianza y la libertad de elegir tu próximo destino.
               </p>
               <p>
-                Ya sea que busques comprar, alquilar o invertir, nuestro equipo
-                te brinda asesoramiento personalizado para tomar la mejor decisión.
+                Ya sea que busques comprar, alquilar o invertir, te brindamos
+                asesoramiento personalizado para tomar la mejor decisión.
               </p>
             </div>
 
             <div className="mt-8 pt-8 border-t border-warm-black/10">
-              <p className="font-display text-xl font-semibold text-warm-black">
+              <p className="font-display text-2xl md:text-3xl lg:text-4xl font-bold text-warm-black">
                 Cecilia Crivellari
               </p>
-              <p className="text-mustard font-medium mt-1">
+              <p className="text-mustard font-semibold text-lg md:text-xl mt-2">
                 Martillera pública
               </p>
             </div>
@@ -45,7 +45,7 @@ export default function About() {
             <div className="aspect-square max-w-md mx-auto bg-warm-black rounded-3xl overflow-hidden flex items-center justify-center p-6">
               <Image
                 src="/images/benteveo.jpg"
-                alt="Benteveo, símbolo de Land Bienes Raíces"
+                alt={`Benteveo, símbolo de ${BRAND_FULL}`}
                 width={500}
                 height={500}
                 className="w-full h-full object-contain"

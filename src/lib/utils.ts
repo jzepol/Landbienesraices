@@ -30,3 +30,7 @@ export function getPropertyWhatsAppMessage(
 ): string {
   return `Hola! Me interesa la propiedad "${titulo}" (Ref: #${id}) en ${operacion}. ¿Podrían brindarme más información?`;
 }
+
+export function getAdicionalWhatsAppMessage(titulo: string, id: number): string {
+  return `Hola! Me interesa el adicional "${titulo}" (Ref: A#${id}). ¿Podrían brindarme más información?`;
+}

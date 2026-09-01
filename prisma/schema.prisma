@@ -39,4 +39,23 @@ model Propiedad {
   fotoPrincipal      String?
   creadoEn           DateTime @default(now())
   actualizadoEn      DateTime @updatedAt
+
+  @@index([estado, creadoEn])
+}
+
+model Adicional {
+  id            Int      @id @default(autoincrement())
+  titulo        String
+  descripcion   String?
+  tipo          String
+  estado        Boolean  @default(true)
+  precio        Float
+  moneda        String   @default("ARS")
+  fotos         String?
+  fotoPrincipal String?
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  @@index([estado, creadoEn])
+  @@index([tipo])
 }

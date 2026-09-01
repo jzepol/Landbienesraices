@@ -384,7 +384,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
-  Propiedad: 'Propiedad'
+  Propiedad: 'Propiedad',
+  Adicional: 'Adicional'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -400,7 +401,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "propiedad"
+    modelProps: "propiedad" | "adicional"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -478,6 +479,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Adicional: {
+      payload: Prisma.$AdicionalPayload<ExtArgs>
+      fields: Prisma.AdicionalFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AdicionalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdicionalPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AdicionalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdicionalPayload>
+        }
+        findFirst: {
+          args: Prisma.AdicionalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdicionalPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AdicionalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdicionalPayload>
+        }
+        findMany: {
+          args: Prisma.AdicionalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdicionalPayload>[]
+        }
+        create: {
+          args: Prisma.AdicionalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdicionalPayload>
+        }
+        createMany: {
+          args: Prisma.AdicionalCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AdicionalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdicionalPayload>[]
+        }
+        delete: {
+          args: Prisma.AdicionalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdicionalPayload>
+        }
+        update: {
+          args: Prisma.AdicionalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdicionalPayload>
+        }
+        deleteMany: {
+          args: Prisma.AdicionalDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AdicionalUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AdicionalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdicionalPayload>[]
+        }
+        upsert: {
+          args: Prisma.AdicionalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdicionalPayload>
+        }
+        aggregate: {
+          args: Prisma.AdicionalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAdicional>
+        }
+        groupBy: {
+          args: Prisma.AdicionalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdicionalGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AdicionalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdicionalCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -552,6 +627,23 @@ export const PropiedadScalarFieldEnum = {
 } as const
 
 export type PropiedadScalarFieldEnum = (typeof PropiedadScalarFieldEnum)[keyof typeof PropiedadScalarFieldEnum]
+
+
+export const AdicionalScalarFieldEnum = {
+  id: 'id',
+  titulo: 'titulo',
+  descripcion: 'descripcion',
+  tipo: 'tipo',
+  estado: 'estado',
+  precio: 'precio',
+  moneda: 'moneda',
+  fotos: 'fotos',
+  fotoPrincipal: 'fotoPrincipal',
+  creadoEn: 'creadoEn',
+  actualizadoEn: 'actualizadoEn'
+} as const
+
+export type AdicionalScalarFieldEnum = (typeof AdicionalScalarFieldEnum)[keyof typeof AdicionalScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -757,6 +849,7 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   propiedad?: Prisma.PropiedadOmit
+  adicional?: Prisma.AdicionalOmit
 }
 
 /* Types for Logging */

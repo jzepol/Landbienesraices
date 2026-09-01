@@ -51,7 +51,8 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Propiedad: 'Propiedad'
+  Propiedad: 'Propiedad',
+  Adicional: 'Adicional'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -105,6 +106,23 @@ export const PropiedadScalarFieldEnum = {
 } as const
 
 export type PropiedadScalarFieldEnum = (typeof PropiedadScalarFieldEnum)[keyof typeof PropiedadScalarFieldEnum]
+
+
+export const AdicionalScalarFieldEnum = {
+  id: 'id',
+  titulo: 'titulo',
+  descripcion: 'descripcion',
+  tipo: 'tipo',
+  estado: 'estado',
+  precio: 'precio',
+  moneda: 'moneda',
+  fotos: 'fotos',
+  fotoPrincipal: 'fotoPrincipal',
+  creadoEn: 'creadoEn',
+  actualizadoEn: 'actualizadoEn'
+} as const
+
+export type AdicionalScalarFieldEnum = (typeof AdicionalScalarFieldEnum)[keyof typeof AdicionalScalarFieldEnum]
 
 
 export const SortOrder = {

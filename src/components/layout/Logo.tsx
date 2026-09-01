@@ -1,19 +1,39 @@
 import Link from "next/link";
+import { BRAND_NAME, BRAND_SUBTITLE } from "@/lib/constants";
 
 interface LogoProps {
   variant?: "light" | "dark";
+  size?: "sm" | "md" | "lg";
   className?: string;
 }
 
-export default function Logo({ variant = "dark", className = "" }: LogoProps) {
+export default function Logo({ variant = "dark", size = "md", className = "" }: LogoProps) {
   const textColor = variant === "light" ? "text-white" : "text-warm-black";
-  const accentColor = variant === "light" ? "text-mustard" : "text-mustard";
+  const subtitleColor = variant === "light" ? "text-white/70" : "text-warm-black/60";
+
+  const nameSizes = {
+    sm: "text-xl",
+    md: "text-2xl md:text-3xl",
+    lg: "text-4xl md:text-5xl",
+  };
+
+  const subtitleSizes = {
+    sm: "text-[8px]",
+    md: "text-[10px] md:text-xs",
+    lg: "text-xs md:text-sm",
+  };
+
+  const iconSizes = {
+    sm: "w-8 h-8",
+    md: "w-10 h-10",
+    lg: "w-14 h-14",
+  };
 
   return (
-    <Link href="/" className={`flex items-center gap-2 group ${className}`}>
+    <Link href="/" className={`flex items-center gap-3 group ${className}`}>
       <svg
         viewBox="0 0 48 48"
-        className="w-10 h-10 shrink-0"
+        className={`${iconSizes[size]} shrink-0`}
         aria-hidden="true"
       >
         <circle cx="24" cy="24" r="22" fill="#D4A017" opacity="0.15" />
@@ -35,11 +55,16 @@ export default function Logo({ variant = "dark", className = "" }: LogoProps) {
         />
       </svg>
       <div className="flex flex-col leading-none">
-        <span className={`font-display text-2xl font-bold tracking-tight ${textColor}`}>
-          L<span className={accentColor}>A</span>ND
+        <span
+          className={`font-sans font-extrabold tracking-tight ${nameSizes[size]} ${textColor}`}
+        >
+          {BRAND_NAME.slice(0, 5)}
+          <span className="text-mustard">{BRAND_NAME.slice(5)}</span>
         </span>
-        <span className={`text-[10px] tracking-[0.2em] uppercase ${variant === "light" ? "text-white/70" : "text-warm-black/60"}`}>
-          Bienes Raíces
+        <span
+          className={`font-sans font-medium uppercase tracking-[0.25em] mt-1 ${subtitleSizes[size]} ${subtitleColor}`}
+        >
+          {BRAND_SUBTITLE}
         </span>
       </div>
     </Link>

@@ -10,7 +10,7 @@ interface PropertyFiltersProps {
 
 export default function PropertyFilters({ filters, onChange }: PropertyFiltersProps) {
   return (
-    <div className="flex flex-wrap gap-3 mb-6">
+    <div className="flex flex-wrap gap-3">
       <select
         value={filters.tipo || ""}
         onChange={(e) => onChange({ ...filters, tipo: e.target.value || undefined })}

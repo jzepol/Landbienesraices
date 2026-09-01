@@ -8,7 +8,7 @@ export default function ConfiguracionPage() {
         <div>
           <h3 className="font-medium text-warm-black">Información del sistema</h3>
           <p className="text-sm text-warm-black/50 mt-1">
-            Land Bienes Raíces v1.0 — Panel de administración
+            CRIVELLARI BIENES RAÍCES v1.0 — Panel de administración
           </p>
         </div>
         <div>

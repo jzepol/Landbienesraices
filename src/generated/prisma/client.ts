@@ -46,3 +46,8 @@ export { Prisma }
  * 
  */
 export type Propiedad = Prisma.PropiedadModel
+/**
+ * Model Adicional
+ * 
+ */
+export type Adicional = Prisma.AdicionalModel

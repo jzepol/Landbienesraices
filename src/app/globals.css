@@ -7,7 +7,7 @@
   --color-cream: #F9F5EE;
   --color-background: #FFFFFF;
   --color-foreground: #1A1A1A;
-  --font-display: var(--font-playfair);
+  --font-display: var(--font-jakarta);
   --font-sans: var(--font-inter);
 }
 
@@ -22,5 +22,5 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-playfair), Georgia, serif;
+  font-family: var(--font-display), system-ui, sans-serif;
 }

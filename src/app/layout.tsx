@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
+import { BRAND_FULL, SLOGAN_PRIMARY } from "@/lib/constants";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   display: "swap",
 });
@@ -15,9 +16,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Land Bienes Raíces | Inmobiliaria en Villa Mercedes",
-  description:
-    "Encontrá tu hogar ideal en Villa Mercedes, San Luis. Venta y alquiler de casas, departamentos, terrenos y más.",
+  title: `${BRAND_FULL} | Inmobiliaria en Villa Mercedes`,
+  description: `${SLOGAN_PRIMARY}. Casas, galpones, locales comerciales, emprendimientos, proyectos y adicionales en Villa Mercedes, San Luis.`,
 };
 
 export default function RootLayout({
@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className={`${playfair.variable} ${inter.variable} antialiased`}>
+      <body className={`${plusJakarta.variable} ${inter.variable} antialiased`}>
         {children}
       </body>
     </html>

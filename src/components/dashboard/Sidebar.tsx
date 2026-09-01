@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, PlusCircle, Settings, X } from "lucide-react";
+import { LayoutGrid, Package, PackagePlus, PlusCircle, Settings, X } from "lucide-react";
 import Logo from "@/components/layout/Logo";
 
 const links = [
   { href: "/dashboard", label: "Publicaciones", icon: LayoutGrid },
   { href: "/dashboard/nueva", label: "Nueva propiedad", icon: PlusCircle },
+  { href: "/dashboard/adicionales", label: "Adicionales", icon: Package },
+  { href: "/dashboard/adicionales/nueva", label: "Nuevo adicional", icon: PackagePlus },
   { href: "/dashboard/configuracion", label: "Configuración", icon: Settings },
 ];
 
@@ -20,7 +22,16 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const pathname = usePathname();
 
   const isActive = (href: string) => {
-    if (href === "/dashboard") return pathname === "/dashboard";
+    if (href === "/dashboard") {
+      return pathname === "/dashboard" || pathname.startsWith("/dashboard/editar");
+    }
+    if (href === "/dashboard/nueva") return pathname === "/dashboard/nueva";
+    if (href === "/dashboard/adicionales") {
+      return pathname === "/dashboard/adicionales" || pathname.startsWith("/dashboard/adicionales/editar");
+    }
+    if (href === "/dashboard/adicionales/nueva") {
+      return pathname === "/dashboard/adicionales/nueva";
+    }
     return pathname.startsWith(href);
   };
 

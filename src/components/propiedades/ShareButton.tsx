@@ -5,18 +5,19 @@ import { useState } from "react";
 
 interface ShareButtonProps {
   titulo: string;
+  text?: string;
 }
 
-export default function ShareButton({ titulo }: ShareButtonProps) {
+export default function ShareButton({ titulo, text }: ShareButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
     const url = window.location.href;
-    const text = `Mirá esta propiedad: ${titulo}`;
+    const shareText = text || `Mirá esta propiedad: ${titulo}`;
 
     if (navigator.share) {
       try {
-        await navigator.share({ title: titulo, text, url });
+        await navigator.share({ title: titulo, text: shareText, url });
         return;
       } catch {
         // fallback to clipboard

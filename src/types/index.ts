@@ -34,3 +34,27 @@ export interface PropiedadFilters {
   operacion?: string;
   estado?: string;
 }
+
+export interface AdicionalFormData {
+  titulo: string;
+  descripcion: string;
+  tipo: string;
+  estado: boolean;
+  precio: number;
+  moneda: string;
+  fotos: string[];
+  fotoPrincipal: string;
+}
+
+export interface AdicionalFilters {
+  tipo?: string;
+  estado?: string;
+}
+
+export interface PaginatedResponse<T> {
+  items: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}

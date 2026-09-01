@@ -1,11 +1,14 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Propiedad } from "@/generated/prisma/client";
 import PropertyCard from "@/components/propiedades/PropertyCard";
 
 interface PropertyGridProps {
   propiedades: Propiedad[];
+  preview?: boolean;
 }
 
-export default function PropertyGrid({ propiedades }: PropertyGridProps) {
+export default function PropertyGrid({ propiedades, preview = false }: PropertyGridProps) {
   return (
     <section id="propiedades" className="py-20 md:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,7 +20,8 @@ export default function PropertyGrid({ propiedades }: PropertyGridProps) {
             Propiedades disponibles
           </h2>
           <p className="text-warm-black/60 mt-4 max-w-2xl mx-auto">
-            Explorá nuestra selección de propiedades en Villa Mercedes y alrededores.
+            Casas, galpones, locales comerciales, terrenos y más. Explorá nuestra
+            selección en Villa Mercedes y alrededores.
           </p>
         </div>
 
@@ -35,6 +39,18 @@ export default function PropertyGrid({ propiedades }: PropertyGridProps) {
             {propiedades.map((propiedad) => (
               <PropertyCard key={propiedad.id} propiedad={propiedad} />
             ))}
+          </div>
+        )}
+
+        {preview && (
+          <div className="text-center mt-12">
+            <Link
+              href="/propiedades"
+              className="inline-flex items-center gap-2 bg-mustard text-warm-black px-8 py-3.5 rounded-full font-semibold hover:bg-mustard-dark transition-colors"
+            >
+              Ver todas las propiedades
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         )}
       </div>

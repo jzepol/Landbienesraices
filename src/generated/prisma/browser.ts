@@ -22,3 +22,8 @@ export * from './enums';
  * 
  */
 export type Propiedad = Prisma.PropiedadModel
+/**
+ * Model Adicional
+ * 
+ */
+export type Adicional = Prisma.AdicionalModel

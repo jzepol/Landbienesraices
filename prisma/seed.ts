@@ -180,7 +180,61 @@ async function main() {
     await prisma.propiedad.create({ data: propiedad });
   }
 
+  await prisma.adicional.deleteMany();
+
+  const adicionales = [
+    {
+      titulo: "Juego de living de 3 cuerpos",
+      descripcion:
+        "Sillón de 3 cuerpos más dos butacas. Tela antimancha, estructura de madera reforzada. Ideal para un living amplio. Se vende por mudanza.",
+      tipo: "Muebles",
+      estado: true,
+      precio: 450000,
+      moneda: "ARS",
+      fotos: JSON.stringify(seedImages.depto),
+      fotoPrincipal: seedImages.depto[0],
+    },
+    {
+      titulo: "Pileta de fibra 8 x 3,5 m",
+      descripcion:
+        "Pileta de fibra de vidrio 8 x 3,5 metros. Incluye filtro, bomba y skimmer. Entrega e instalación a convenir.",
+      tipo: "Pileta",
+      estado: true,
+      precio: 2800,
+      moneda: "USD",
+      fotos: JSON.stringify(seedImages.terreno),
+      fotoPrincipal: seedImages.terreno[0],
+    },
+    {
+      titulo: "Horno de barro refractario",
+      descripcion:
+        "Horno de barro para quincho, capacidad para 8 pizzas. Incluye base y chimenea. Listo para instalar.",
+      tipo: "Horno",
+      estado: true,
+      precio: 350000,
+      moneda: "ARS",
+      fotos: JSON.stringify(seedImages.local),
+      fotoPrincipal: seedImages.local[0],
+    },
+    {
+      titulo: "Heladera no frost 400 litros",
+      descripcion:
+        "Heladera no frost en excelente estado, 400 litros. Poco uso, funciona perfecto. Incluye garantía de funcionamiento.",
+      tipo: "Electrodomésticos",
+      estado: true,
+      precio: 280000,
+      moneda: "ARS",
+      fotos: JSON.stringify(seedImages.oficina),
+      fotoPrincipal: seedImages.oficina[0],
+    },
+  ];
+
+  for (const adicional of adicionales) {
+    await prisma.adicional.create({ data: adicional });
+  }
+
   console.log(`✅ ${propiedades.length} propiedades de ejemplo creadas`);
+  console.log(`✅ ${adicionales.length} adicionales de ejemplo creados`);
 }
 
 main()
