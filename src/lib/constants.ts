@@ -4,10 +4,10 @@ export const BRAND_FULL = "CRIVELLARI BIENES RAÍCES";
 export const SLOGAN_PRIMARY = "Hacemos realidad tus sueños inmobiliarios";
 export const SLOGAN_SECONDARY = "Tu proyecto, tu lugar en el mundo";
 
-export const WHATSAPP_NUMBER = "5492657790585";
+export const WHATSAPP_NUMBER = "5492657301882";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
-export const CONTACT_EMAIL = "info@landbienesraices.com";
-export const CONTACT_PHONE = "+54 9 2657 790585";
+export const CONTACT_EMAIL = "ceciliacrivellari96@gmail.com";
+export const CONTACT_PHONE = "+54 9 2657 301882";
 export const CONTACT_ADDRESS = "Arenales 268, Villa Mercedes, San Luis";
 export const INSTAGRAM_URL =
   "https://www.instagram.com/land_br_2026?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
